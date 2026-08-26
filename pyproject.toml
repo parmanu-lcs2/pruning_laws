@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pruning-laws"
+version = "1.0.0"
+description = "Predictive scaling laws for the downstream performance of pruned LLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Ayan Sengupta", email = "ayan.sengupta@ee.iitd.ac.in" },
+    { name = "Siddhant Chaudhary", email = "urssidd@gmail.com" },
+    { name = "Tanmoy Chakraborty", email = "tanchak@iitd.ac.in" },
+]
+keywords = ["llm", "pruning", "scaling-laws", "model-compression"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "statsmodels>=0.13",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/parmanu-lcs2/pruning_laws"
+
+[tool.setuptools.packages.find]
+include = ["pruning_laws*"]
+
+[tool.setuptools.package-data]
+pruning_laws = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::RuntimeWarning"]
